@@ -1,0 +1,37 @@
+Previously recorded CPU run excerpts (full clips, two data-loader workers)
+
+Original training
+Device: cpu | Clip cap: 60s | Epochs: 4
+Device: cpu | training clips: 54 | validation clips: 14
+Frozen parameters: 203,262,592 | Trainable parameters: 733,468
+sequence/decay     lr=0.0003 decay=0.01 params=565,376
+sequence/no_decay  lr=0.0003 decay=0 params=3,585
+head/decay         lr=0.001 decay=0.01 params=163,968
+head/no_decay      lr=0.001 decay=0 params=539
+Training-mean baseline score=2.861 | validation RMSE=0.9383
+Epoch 1/4 | total=0.5944 L1=0.5884 MSE=0.6125 grad_norm=2.8660 | val Pearson=0.4569 RMSE=0.9307
+Epoch 2/4 | total=0.6706 L1=0.6652 MSE=0.6869 grad_norm=4.9401 | val Pearson=0.6865 RMSE=0.9150
+Epoch 3/4 | total=0.4923 L1=0.5007 MSE=0.4672 grad_norm=3.0831 | val Pearson=0.7071 RMSE=0.8883
+Epoch 4/4 | total=0.4408 L1=0.4568 MSE=0.3925 grad_norm=3.6478 | val Pearson=0.7016 RMSE=0.8341
+Device: cpu | split: val | clips: 14 | epoch: 4
+Device: cpu | split: test | clips: 32 | epoch: 4
+
+Continued score-balanced training
+Epoch 1/3 | total=0.6535 L1=0.6453 MSE=0.6782 grad_norm=5.0814 | val Pearson=0.7794 RMSE=0.7687
+Epoch 2/3 | total=0.4167 L1=0.4347 MSE=0.3625 grad_norm=5.3034 | val Pearson=0.7903 RMSE=0.6601
+Epoch 3/3 | total=0.3898 L1=0.4284 MSE=0.2739 grad_norm=6.8589 | val Pearson=0.8170 RMSE=0.6341
+
+Checkpoint inference
+Pearson=0.8170 | RMSE=0.6341 | labeled=14/14
+Checkpoint replay matches stored validation predictions and metrics.
+Pearson and RMSE unavailable: the input CSV has no true scores.
+Verified 32 predictions in source order and within the score range.
+
+Targeted implementation checks
+Data audit: 54 fit, 14 validation, 32 test. Mislabeled AAC decodes and truncates to 12,800 samples.
+Augmentation: requested SNR is achieved at both endpoints after gain.
+Two workers: different augmentations for identical inputs. Fixed-seed rerun matches exactly.
+Evaluation audio: matches exactly for two different seeds.
+Optimizer: four groups cover all trainable parameters. LR warms up and decays to zero.
+Model: padding invariance holds for mixed-length input. Encoders remain frozen. Layer mixers and gate receive gradients.
+Metrics: known whole-set Pearson and RMSE agree, and constant predictions have undefined Pearson.

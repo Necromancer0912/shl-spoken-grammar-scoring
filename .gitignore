@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+Data/
+dataset/
+outputs*/
+shl_notebook_run/
+*.pt
+*.pth
+transcripts.json
+shl_figures.zip
+AI_INTERACTION.md
