@@ -54,4 +54,4 @@ The plots are interactive offline. Download or clone the folder and keep the HTM
 
 The original four epochs and the three score-balanced continuation epochs also completed on CPU with two loader workers. The tuned CPU checkpoint achieved Pearson 0.8170 and RMSE 0.6341. Checkpoint replay reproduced its stored validation predictions. The checks also covered SNR, independent worker draws, fixed-seed reproducibility, padding invariance, gradients through the mixers and gate, and optimizer grouping. [CPU run and check output](evidence/cpu_verification.txt)
 
-Codex assisted with design, implementation, debugging, and verification. [Public Codex interaction](https://chatgpt.com/s/cx_6b1cd6c07a908191bd00f90de0008dbc)
+Codex assisted with design, implementation, debugging, and verification. [Public Codex interaction](https://chatgpt.com/s/cx_6b1cd7a3b6088191b1d7e500ba4968a3)
